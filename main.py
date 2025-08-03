@@ -12,8 +12,8 @@ def process_document(path):
     doc_type, score = classify_document(text)
     legacy_metadata = extract_metadata(doc_type, text)  # your old regex/spacy version
     llm_metadata = extract_metadata_llm(text)  # new advanced method
-    #metadata = {**legacy_metadata, "llm_extraction": llm_metadata}
-    metadata = extract_metadata_llm(text)
+    metadata = {**legacy_metadata, "llm_extraction": llm_metadata}
+    #metadata = extract_metadata_llm(text)
     #metadata = extract_metadata(doc_type, text)
     return {
         "filename": os.path.basename(path),
@@ -24,7 +24,7 @@ def process_document(path):
     }
 
 if __name__ == "__main__":
-    files = glob.glob("sample_docs/*")
+    files = glob.glob("sample_docs/bill1.pdf")
     results = [process_document(f) for f in files]
     from pprint import pprint
     pprint(results)
